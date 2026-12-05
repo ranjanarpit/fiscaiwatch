@@ -2,7 +2,10 @@
 
 A web application that tracks government budget allocations against actual spending, calculates utilization live, and raises alerts when spending looks wrong. Built with the MEAN stack (MongoDB, Express, Angular, Node.js). The Express server also serves the compiled Angular app, so one deployment gives one live link.
 
-**Live demo:** _add your Render URL here_
+**Live demo:** https://budget-monitor-p2be.onrender.com
+Login as Finance Officer:
+1. Email: finance@fiscaiwatch.gov.in
+2. Password: Raghu@123
 
 ## What it does
 
@@ -39,9 +42,6 @@ Follows the brief: "Admin creates budget allocation; Departments record expendit
 | Users, departments, audit log | yes | no | no |
 
 The Finance Officer is the monitoring role: it sees every department, handles alerts and downloads reports. `backend/test/permissions.test.js` checks this table against the real routes.
-
-## For a quick visit
-Login as finance Officer- Email: finance@fiscaiwatch.gov.in Password: Raghu@123
 
 ## Account rules
 
