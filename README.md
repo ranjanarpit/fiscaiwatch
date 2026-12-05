@@ -40,6 +40,9 @@ Follows the brief: "Admin creates budget allocation; Departments record expendit
 
 The Finance Officer is the monitoring role: it sees every department, handles alerts and downloads reports. `backend/test/permissions.test.js` checks this table against the real routes.
 
+## For a quick visit
+Login as finance Officer- Email: finance@fiscaiwatch.gov.in Password: Raghu@123
+
 ## Account rules
 
 - **Email:** every address ends in `@fiscaiwatch.gov.in`. A Department Head's address must be `<department code>.head@fiscaiwatch.gov.in`, for example `mod.head@fiscaiwatch.gov.in`.
