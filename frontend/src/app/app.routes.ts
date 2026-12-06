@@ -12,5 +12,6 @@ export const routes: Routes = [
   { path: 'rules', canActivate: [guard], data: { roles: ['admin', 'finance_officer'] }, loadComponent: () => import('./pages/rules').then((m) => m.RulesPage), title: 'Detection rules' },
   { path: 'people', canActivate: [guard], data: { roles: ['admin'] }, loadComponent: () => import('./pages/people').then((m) => m.PeoplePage), title: 'People and departments' },
   { path: 'audit', canActivate: [guard], data: { roles: ['admin'] }, loadComponent: () => import('./pages/audit').then((m) => m.AuditPage), title: 'Audit log' },
+  { path: 'owner', canActivate: [guard], data: { roles: ['owner'] }, loadComponent: () => import('./pages/owner').then((m) => m.OwnerPage), title: 'Credentials' },
   { path: '**', redirectTo: 'overview' },
 ];

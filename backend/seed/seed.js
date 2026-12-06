@@ -33,7 +33,8 @@ const arg = (name) => (process.argv.find((a) => a.startsWith(`--${name}=`)) || '
     console.log('Database already has data. Re-run with --reset to wipe and reseed.');
     process.exit(0);
   }
-  await Promise.all([Department, User, Budget, Expenditure, Alert, AuditLog, Setting].map((m) => m.deleteMany({})));
+  await Promise.all([Department, Budget, Expenditure, Alert, AuditLog, Setting].map((m) => m.deleteMany({})));
+  await User.deleteMany({ role: { $ne: 'owner' } });
 
   const passwordHash = await bcrypt.hash(password, 10);
 

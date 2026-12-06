@@ -33,6 +33,7 @@ app.use('/api/expenditures', require('./routes/expenditures'));
 app.use('/api/alerts', require('./routes/alerts'));
 app.use('/api/dashboard', require('./routes/dashboard'));
 app.use('/api/reports', require('./routes/reports'));
+app.use('/api/owner', require('./routes/owner'));
 app.use('/api', require('./routes/admin')); // departments, users, settings, audit-logs
 
 app.use('/api', (req, res) => res.status(404).json({ message: 'Endpoint not found' }));

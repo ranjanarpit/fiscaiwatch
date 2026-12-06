@@ -67,7 +67,7 @@ router.get(
   authenticate,
   authorize('admin'),
   wrap(async (req, res) => {
-    res.json(await User.find().populate('department', 'name code').sort('name').lean());
+    res.json(await User.find({ role: { $ne: 'owner' } }).populate('department', 'name code').sort('name').lean());
   })
 );
 
@@ -99,12 +99,13 @@ router.put(
   wrap(async (req, res) => {
     if (!isId(req.params.id)) return res.status(400).json({ message: 'Invalid id' });
     const user = await User.findById(req.params.id);
-    if (!user) return res.status(404).json({ message: 'User not found' });
+    if (!user || user.role === 'owner') return res.status(404).json({ message: 'User not found' });
     const before = { name: user.name, role: user.role, department: user.department, active: user.active };
     if (String(user._id) === String(req.user._id) && (req.body.active === false || (req.body.role && req.body.role !== 'admin'))) {
       return res.status(400).json({ message: 'You cannot disable or demote your own account' });
     }
     const next = { ...pick(req.body, ['name', 'email', 'role', 'department', 'active']) };
+    if (next.role && !ROLES.includes(next.role)) return res.status(400).json({ message: 'Invalid role' });
     const role = next.role || user.role;
     const deptId = next.department !== undefined ? next.department : user.department;
     const dept = role === 'department_head' && isId(deptId) ? await Department.findById(deptId).lean() : null;
@@ -115,6 +116,7 @@ router.put(
       const badPw = passwordError(req.body.password);
       if (badPw) return res.status(400).json({ message: badPw });
       user.passwordHash = await bcrypt.hash(String(req.body.password), 10);
+      user.passwordChangedAt = new Date();
     }
     await user.save();
     await audit(req, 'UPDATE', 'User', user._id, before, { name: user.name, role: user.role, department: user.department, active: user.active });

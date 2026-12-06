@@ -11,6 +11,7 @@ const routers = {
   expenditures: ['/api/expenditures', require('../src/routes/expenditures')],
   alerts: ['/api/alerts', require('../src/routes/alerts')],
   admin: ['/api', require('../src/routes/admin')],
+  owner: ['/api/owner', require('../src/routes/owner')],
 };
 
 /** Roles allowed on a route, or null when any signed-in user may call it. */
@@ -61,4 +62,13 @@ test('administration is Admin only: users, departments, thresholds, audit log', 
   assert.deepEqual(rolesFor('admin', 'post', '/departments'), ['admin']);
   assert.deepEqual(rolesFor('admin', 'put', '/settings/thresholds'), ['admin']);
   assert.deepEqual(rolesFor('admin', 'get', '/audit-logs'), ['admin']);
+});
+test('the owner can only list accounts and reset credentials', () => {
+  assert.deepEqual(rolesFor('owner', 'get', '/users'), ['owner']);
+  assert.deepEqual(rolesFor('owner', 'put', '/users/:id/credentials'), ['owner']);
+  assert.equal(routers.owner[1].stack.filter((l) => l.route).length, 2);
+});
+
+test('the owner role cannot be assigned from the Admin screens', () => {
+  assert.ok(!require('../src/models').ROLES.includes('owner'));
 });

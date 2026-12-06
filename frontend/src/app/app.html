@@ -3,6 +3,9 @@
     <aside class="rail">
       <div class="brand">FiscAIWatch<small>AI-Based Budget Utilization Monitoring System</small></div>
       <nav aria-label="Main">
+        @if (auth.has('owner')) {
+          <a routerLink="/owner" routerLinkActive="active">Credentials</a>
+        } @else {
         <a routerLink="/overview" routerLinkActive="active">Overview</a>
         <a routerLink="/budgets" routerLinkActive="active">Budgets</a>
         <a routerLink="/expenditure" routerLinkActive="active">Expenditures</a>
@@ -15,7 +18,7 @@
         @if (auth.has('admin')) {
           <a routerLink="/people" routerLinkActive="active">People and departments</a>
           <a routerLink="/audit" routerLinkActive="active">Audit log</a>
-        }
+        }}
       </nav>
       <div class="me">
         <strong>{{ u.name }}</strong>

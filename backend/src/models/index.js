@@ -3,6 +3,7 @@ const mongoose = require('mongoose');
 const { Schema } = mongoose;
 
 const ROLES = ['admin', 'finance_officer', 'department_head'];
+const ALL_ROLES = [...ROLES, 'owner'];
 const CATEGORIES = ['Salaries', 'Operations', 'Capital', 'Procurement', 'Grants & Subsidies', 'Maintenance', 'Travel', 'Other'];
 const ALERT_TYPES = ['Under-utilization', 'Overspending', 'Spike', 'Inactivity', 'Deviation'];
 
@@ -20,10 +21,11 @@ const userSchema = new Schema(
     name: { type: String, required: true, trim: true },
     email: { type: String, required: true, unique: true, lowercase: true, trim: true },
     passwordHash: { type: String, required: true, select: false },
-    role: { type: String, enum: ROLES, required: true },
+    role: { type: String, enum: ALL_ROLES, required: true },
     department: { type: Schema.Types.ObjectId, ref: 'Department' },
     active: { type: Boolean, default: true },
     lastLogin: Date,
+    passwordChangedAt: Date,
   },
   { timestamps: true }
 );

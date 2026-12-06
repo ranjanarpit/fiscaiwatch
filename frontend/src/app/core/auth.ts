@@ -3,7 +3,7 @@ import { HttpClient, HttpInterceptorFn } from '@angular/common/http';
 import { Router, CanActivateFn } from '@angular/router';
 import { retry, tap, throwError, timer } from 'rxjs';
 
-export type Role = 'admin' | 'finance_officer' | 'department_head';
+export type Role = 'admin' | 'finance_officer' | 'department_head' | 'owner';
 
 export interface SessionUser {
   id: string;
@@ -17,6 +17,7 @@ export const ROLE_LABEL: Record<Role, string> = {
   admin: 'Admin',
   finance_officer: 'Finance Officer',
   department_head: 'Department Head',
+  owner: 'Site owner',
 };
 
 /** Errors that mean "the server is not ready yet" rather than "wrong password". */
@@ -115,6 +116,7 @@ export const guard: CanActivateFn = (route) => {
   const router = inject(Router);
   if (!auth.user()) return router.parseUrl('/login');
   const roles = route.data?.['roles'] as Role[] | undefined;
+  if (auth.has('owner') && !roles?.includes('owner')) return router.parseUrl('/owner');
   if (roles && !auth.has(...roles)) return router.parseUrl('/');
   return true;
 };

@@ -16,7 +16,7 @@ export class App {
 
   constructor() {
     effect(() => {
-      if (this.auth.user()) {
+      if (this.auth.user() && !this.auth.has('owner')) {
         this.api.alerts({ status: 'open', limit: 1 }).subscribe({ next: (r) => this.openAlerts.set(r.total), error: () => {} });
       } else {
         this.openAlerts.set(0);
